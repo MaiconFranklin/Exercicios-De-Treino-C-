@@ -1,33 +1,44 @@
 #include <iostream>
-int encontrarNumeros(const int& quantidadeNumeros);
+void encontrarNumeros(const int& quantidadeNumeros);
 
 int main() {
     int quantidadeNumeros;
     std::cout << "Digite a quantidade de numeros: ";
     std::cin >> quantidadeNumeros;
 
-    std::cout << encontrarNumeros(quantidadeNumeros);
+    encontrarNumeros(quantidadeNumeros);
 }
 
-int encontrarNumeros(const int& quantidadeNumeros) {
-    int maior=-9999999, segundoMaior = maior - 1;
-    int contador=0, aux = 0;
+void encontrarNumeros(const int& quantidadeNumeros) {
+    if (quantidadeNumeros < 2 or quantidadeNumeros > 1000000) {
+        std::cout << "Quantidade invalida.\n";
+        return;
+    }
 
-    for (int i=0; i<quantidadeNumeros; i++) {
-        int numero = 0;
-        aux = numero;
+    int numero;
+    std::cin >> numero;
+
+    int maior = numero, segundoMaior;
+    bool existeSegundoMaior = false;
+
+    for (int i=1; i<quantidadeNumeros; i++) {
         std::cin >> numero;
-
-        if (numero < maior) {
+        if (numero > maior) {
+            segundoMaior = maior;
             maior = numero;
+            existeSegundoMaior = true;
         }
-        if (aux == numero) {
-
-        }
-        if (numero > segundoMaior && numero < maior) {
-
+        if (numero < maior && (existeSegundoMaior == false or numero > segundoMaior)) {
+            segundoMaior = numero;
+            existeSegundoMaior = true;
         }
     }
 
-    return segundoMaior;
+    std::cout << "Numero maior: " << maior << "\n";
+
+    if (!existeSegundoMaior) {
+        std::cout << "Nao ha segundo maior\n";
+        return;
+    }
+    std::cout << "Segundo maior: " << segundoMaior << "\n";
 }
