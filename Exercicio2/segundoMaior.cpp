@@ -11,7 +11,7 @@ int main() {
 
 void encontrarNumeros(const int& quantidadeNumeros) {
     if (quantidadeNumeros < 2 or quantidadeNumeros > 1000000) {
-        std::cout << "Quantidade invalida.\n";
+        std::cout << "Quantidade invalida.\n";  
         return;
     }
 
