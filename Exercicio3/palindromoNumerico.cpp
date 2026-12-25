@@ -24,8 +24,7 @@ int inversor(const int numero) {
     int numeroInvertido = 0, numeroAux = numero;
 
     while (true) {
-        numeroInvertido *= 10;
-        numeroInvertido += numeroAux % 10;
+        numeroInvertido = numeroInvertido * 10 + (numeroAux % 10);
         numeroAux /= 10;
 
         if (numeroAux == 0) {
@@ -35,8 +34,5 @@ int inversor(const int numero) {
 }
 bool palindromoNumerico(const int numero) {
     int numeroContrario = inversor(numero);
-    if (numero - numeroContrario == 0) {
-        return true;
-    }
-    return false;
+    return numero == numeroContrario;
 }
